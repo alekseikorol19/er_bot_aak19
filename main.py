@@ -2,7 +2,8 @@ import logging
 import requests
 import pytz
 import nest_asyncio
-from datetime import datetime, timedelta
+import os
+from datetime import datetime
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
@@ -12,10 +13,10 @@ from telegram.ext import (
     ContextTypes,
 )
 
-# ==== НАСТРОЙКИ ====
-TELEGRAM_BOT_TOKEN = '8344701632:AAFgSmc3689B5Y9Gu-eix-0RNaxQhzO0-ck'
-CHAT_ID = '625186331'  # Вставь свой chat_id
-API_KEY = 'e77f70bee2643bd136e3c50a'
+# ==== ПОЛУЧАЕМ ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ ====
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
+API_KEY = os.getenv("API_KEY")
 
 # ==== НАСТРОЙКА ЛОГИРОВАНИЯ ====
 logging.basicConfig(level=logging.INFO)
@@ -45,7 +46,6 @@ def get_rate(base: str, target: str):
         logger.warning(f'Ошибка при получении курса {base}-{target}: {e}')
         return None
 
-
 def build_currency_message():
     message_lines = []
     today = datetime.now(pytz.timezone('Asia/Vladivostok')).strftime('%Y-%m-%d')
@@ -61,7 +61,6 @@ def build_currency_message():
         message_lines.append(line)
 
     return "\n".join(message_lines)
-
 
 # ==== ОБРАБОТЧИКИ ====
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
