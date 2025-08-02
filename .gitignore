@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Виртуальное окружение
+venv/
+
+# PyCharm
+.idea/
+*.iml
+
+# macOS системные файлы
+.DS_Store
